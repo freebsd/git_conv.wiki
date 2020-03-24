@@ -1,8 +1,10 @@
-Documentation and Explanations
+# Documentation and Explanations
 
-* [Authormap]
-* [Branches]
-* [Commit Oddities]
-* [Rebase]
-* [Vendor Branches]
+Listed here are some documents and further information that explains the steps taken during the conversion, how the resulting branches are organized and, most importantly, how existing work can be rebased onto the newly converted git commits.
+
+* [Authormap](Authormap)
+* [Branches](Branches)
+* [Commit Oddities](Oddities)
+* [Rebase](Rebase)
+* [Vendor Branches](Vendor)
 
