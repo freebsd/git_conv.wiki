@@ -6,5 +6,5 @@ Listed here are some documents and further information that explains the steps t
 * [Branches](Branches)
 * [Commit Oddities](Oddities)
 * [Rebase](Rebase)
-* [Vendor Branches](Vendor)
+* [Vendor Branches](Vendor-Branches)
 
