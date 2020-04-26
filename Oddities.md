@@ -112,3 +112,31 @@ rest of the tags only contain information from lib/libc/stdtime and
 usr.sbin/zic, where the file Theory is already in the usr.sbin/zic
 directory.
 ```
+
+***
+
+What also happened numerous times is that an SVN tag was created badly, then deleted, and another created in place. This requires some ignoring of the offending tags so that we don't get many "backup" tags in the conversion, as it creates those whenever a branch is reset (or deleted).
+
+More annoying is the fact that apparently our SVN tagging instructions fail when the target tag already exists. Then the `svn cp` will put `dist` into the subdir, instead of doing a rename-copy, e.g. 
+
+```
+r309809 | dim | 2016-12-10 16:01:28 +0100 (Sat, 10 Dec 2016) | 2 lines
+Changed paths:
+   A /vendor/libc++/libc++-release_39-r288513/dist (from /vendor/libc++/dist:309808)
+
+Tag libc++ release_39 branch r288847.
+------------------------------------------------------------------------
+r309810 | dim | 2016-12-10 16:01:33 +0100 (Sat, 10 Dec 2016) | 2 lines
+Changed paths:
+   A /vendor/lld/lld-release_39-r288513/dist (from /vendor/lld/dist:309809)
+
+Tag lld release_39 branch r288847.
+------------------------------------------------------------------------
+r309811 | dim | 2016-12-10 16:01:40 +0100 (Sat, 10 Dec 2016) | 2 lines
+Changed paths:
+   A /vendor/lldb/lldb-release_39-r288513/dist (from /vendor/lldb/dist:309810)
+
+Tag lldb release_39 branch r288847.
+```
+
+Note the copy-pasta, where while LLVM's r288847 was imported, the tag was done to r288513, which already existed from a previous tag of course, so the copy puts `dist` inside an existing tag, instead of tagging it as a new thing. Would've been good if `svn tag` was actually a different command than `svn cp`. And they say the git UI is messed up ...
