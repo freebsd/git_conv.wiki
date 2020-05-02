@@ -140,3 +140,24 @@ Tag lldb release_39 branch r288847.
 ```
 
 Note the copy-pasta, where while LLVM's r288847 was imported, the tag was done to r288513, which already existed from a previous tag of course, so the copy puts `dist` inside an existing tag, instead of tagging it as a new thing. Would've been good if `svn tag` was actually a different command than `svn cp`. And they say the git UI is messed up ...
+
+***
+
+Over in ports land, we have many old tags are basically empty, except for the Mk/ subdir, see e.g. https://svnweb.freebsd.org/ports/branches/RELENG_2_2/ or https://svnweb.freebsd.org/ports/tags/RELENG_3/ (and don't ask me why some are under branches/ and others under tags/).
+
+The commits all look like so, note the copy of head and then deletion of all subdirs, except Mk/
+
+https://svnweb.freebsd.org/ports?view=revision&revision=442
+
+```
+r442 | cvs2svn | 1994-11-21 11:30:38 +0100 (Mon, 21 Nov 1994) | 1 line                                                                                                                                                                                                             
+Changed paths:
+   A /tags/RELEASE_2_0 (from /head:441)
+   D /tags/RELEASE_2_0/CVSROOT
+   D /tags/RELEASE_2_0/Makefile
+   D /tags/RELEASE_2_0/archivers
+   D /tags/RELEASE_2_0/astro
+   D /tags/RELEASE_2_0/audio
+   D /tags/RELEASE_2_0/benchmarks
+...
+```
