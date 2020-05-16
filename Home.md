@@ -5,6 +5,7 @@ Listed here are some documents and further information that explains the steps t
 * [Authormap](Authormap)
 * [Branches](Branches)
 * [Commit Oddities](Oddities)
-* [Rebase](Rebase)
+* [Transplant Your Work](Rebase)
 * [Vendor Branches](Vendor-Branches)
+* [Pre CVS History](Pre-CVS)
 
