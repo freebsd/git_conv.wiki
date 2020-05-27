@@ -5,7 +5,8 @@ Listed here are some documents and further information that explains the steps t
 * [Authormap](Authormap)
 * [Branches](Branches)
 * [Commit Oddities](Oddities)
-* [Transplant Your Work](Rebase)
+* [Transplant Your Work -- Rebase](Migrating-rebase-based-project-from-legacy-git-tree)
+* [Transplant Your Work -- Merge](Migrating-merge-based-project-from-legacy-git-tree)
 * [Vendor Branches](Vendor-Branches)
 * [Pre CVS History](Pre-CVS)
 
