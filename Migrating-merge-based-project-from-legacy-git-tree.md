@@ -20,4 +20,5 @@ XXXXXXXXXXXXXXXXXXXXXXX
 % git remote delete legacy
 % git fetch FreeBSD/master
 % git merge FreeBSD/master # the way to merge from now on
+% git gc # you may want to run this once after the first merge
 ```
