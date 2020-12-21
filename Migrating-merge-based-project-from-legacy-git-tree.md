@@ -1,42 +1,23 @@
-First, why the legacy repo at https://github.com/freebsd/freebsd is discontinued and a new one is created when project switches over from subversion? The legacy repo has several historical bugs and isn't reproducible, that's why the conversion group decided to create a new, fresh, thoroughly reviewed git repo.
+The legacy git repository at https://github.com/freebsd/freebsd, that was an automatically imported subversion repository, has been discontinued. The new official read-only repository is now located at anongit@git.freebsd.org:src.git. Due to historical bugs in the svn2git converter in the past, the new repository has slightly different history then the new one.
 
-Let's assume you have been running a long term project that is either based on FreeBSD or includes full FreeBSD tree as its subtree. You have seeded it from https://github.com/freebsd/freebsd long time ago and you have done numerous merges from there. How do you proceed with the new git repo?
+This page describes how a long running project, that is either based on FreeBSD or includes full FreeBSD tree as its subtree, can be migrated to the new repository as source of truth.
 
-After the switchover day the legacy repo won't be updated anymore, except a single commit that will merge new repo on to of the legacy one. This commit is expected not to alter the tree at all, so it will pull in only history. It will help to migrate your project from legacy repo to the new one.
-
-To illustrate that, let's assume at subversion revision r800666 the subversion is stopped and new git repo is instantiated. The old exporter will produce git hash bb800666 that will correspond to svn r800666, and new converter will produce cc800666. Then, the old exporter will be stopped and cc800666 will be merged onto it, creating a merge commit dd800666. This commit will have double history, including legacy one and new one:
+The very last subversion revision r368820 has corresponding commit hash 9e4440ca5ba7072e6b8c4d0d9799fb9d82c5ad49 in the legacy repository and the corresponding commit in the new one is 3cc0c0d66a065554459bd2f9b4f80cc07426464a. The very important point is that these two commits point at exactly same tree!
 ```
-dd800666
-├── bb800666
-│   └── 926961d0
-│       └── a1abd113
-│           └── af730b13
-│               └── beginning of history
-└── cc800666
-    └── 9868ef9a
-        └── bf188dc3
-            └── 5332a7b9
-                └── beginning of history
+% git show -s --format=%T 9e4440ca5ba7072e6b8c4d0d9799fb9d82c5ad49
+cc6c1f26fc50f4d3af56e398f9b1cdcf0e9e6098
+% git show -s --format=%T 3cc0c0d66a065554459bd2f9b4f80cc07426464a
+cc6c1f26fc50f4d3af56e398f9b1cdcf0e9e6098
 ```
-Note that all three of dd800666, bb800666 and cc800666 will point at the same tree object:
+This confirms that content-wise the old and new repositories are identical at the moment of switchover. Now, the legacy repository has the one final commit crafted, that links in the new history together with the old. This commit is XXXXXXXXXXXXXXXXXXXXXXX. It will ease your migration to the new repository. In your project you need to do the very last fetch from legacy repository, forget it and configure the new repository and from now on do your merges from new one. In the following example we assume that name of your remote is "FreeBSD":
 ```
-% git show -s --format=%t bb800666
-ea800666
-% git show -s --format=%t cc800666
-ea800666
-% git show -s --format=%t dd800666
-ea800666
-```
-
-This dd800666 will ease your migration to the new git repo. In your project you need to do the last fetch from legacy repo, forget it and configure new one (name TBD!) and from now on do your merges from new one:
-```
-% git remote rename freebsd legacy
-% git remote add freebsd https://git.freebsd.org/src
+% git remote rename FreeBSD legacy
+% git remote add FreeBSD anongit@git.freebsd.org:src.git
 % git fetch legacy/master
 % git rev-parse legacy/master
-dd800666
+XXXXXXXXXXXXXXXXXXXXXXX
 % git merge legacy/master # the last merge from legacy
 % git remote delete legacy
-% git fetch freebsd/master
-% git merge freebsd/master # the way to merge from now on
+% git fetch FreeBSD/master
+% git merge FreeBSD/master # the way to merge from now on
 ```
