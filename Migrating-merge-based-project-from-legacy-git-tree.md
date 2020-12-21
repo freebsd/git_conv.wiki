@@ -1,4 +1,4 @@
-The legacy git repository at https://github.com/freebsd/freebsd, that was an automatically imported subversion repository, has been discontinued. The new official read-only repository is now located at anongit@git.freebsd.org:src.git. Due to historical bugs in the svn2git converter in the past, the new repository has slightly different history then the new one.
+The legacy git repository at https://github.com/freebsd/freebsd, that was an automatically imported subversion repository, has been discontinued. The new official read-only repository is now located at anongit@git.freebsd.org:src.git. Due to historical bugs in the svn2git converter in the past the new repository has slightly different history then the new one.
 
 This page describes how a long running project, that is either based on FreeBSD or includes full FreeBSD tree as its subtree, can be migrated to the new repository as source of truth.
 
