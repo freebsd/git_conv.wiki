@@ -57,6 +57,24 @@ PLEASE NOTE: You'll end up with twice the history and `git log` output will show
 
 Ok, so this works. A more direct approach seems infeasible, as using `--allow-unrelated-histories` on `origin/main` directly would result in horrible conflicts. Adding `-s ours` sounds tempting, but that means you'll lose all changes between 3cc0c0d66a065554459bd2f9b4f80cc07426464a and the tip of the branch. Not something you want.
 
+## merge with the convenience commit on legacy/master that we're considering providing.
+
+```
+% git checkout -b merge_simple_test 7c0f3b79de4d
+% git merge uqs/master
+<merge conflicts, of course, but just the usual kind>
+% git status | grep "deleted by them" | awk '{print $4}' | xargs git rm
+<auto resolve the deletions at least>
+% vim "+windo />>>" -o `git status | grep "both modified:" | awk '{print $3}'`
+% git status | grep "both modified:" | awk '{print $3}' | xargs git add
+% git commit
+<ok, we've short-cut one additional command>
+% git merge origin/main
+<as usual, the smattering of merge conflicts, due to our special sauce we introduced>
+<fix them as above>
+% git commit
+```
+
 ## rebase
 What if you've rebased always?
 
@@ -80,6 +98,7 @@ ace7337381a9 2020-12-27  My own special fork from hell (Ulrich Spörlein)
 d39f7430a6e1 2020-12-25  amd64: preserve %cr2 in NMI/MCE/DBG handlers. (Konstantin Belousov)
 <yay!>
 ```
+
 
 ## summary
 So in summary, rebasing works more easily. If you can cleanly rebase onto github-legacy/master, then you can easily rebase onto 3cc0c0d66a065554459bd2f9b4f80cc07426464a on the new main, and then rebase from there forwards, like usual.
