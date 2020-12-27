@@ -35,6 +35,8 @@ HEAD is now at 38fd2c571fb0 amd64: Make it easier to configure exception stack s
 ## merge
 Two options now, merge and rebase, let's do merging first. This mimics what would have happened in `master` for the last decade or so.
 
+PLEASE NOTE: You'll end up with twice the history and `git log` output will show old history twice and will likely confuse you. Please make an effort to migrate your work over to a fresh branch based off of main.
+
 ```
 % git merge github-legacy/master
 <merge conflicts, of course, but just the usual kind>
@@ -59,11 +61,11 @@ Ok, so this works. A more direct approach seems infeasible, as using `--allow-un
 What if you've rebased always?
 
 ```
-% git reset --hard 7c0f3b79de4d
-<back to our special sauce on merge_test branch>
+% git checkout -b rebase_test 7c0f3b79de4d
+<back to our special sauce on a new rebase_test branch that picks up from merge_test, see hash output above>
 % git rm UPDATING; git commit -am "begone"
 <get at least 2 commits to work with>
-% git rebase --onto origin/main merge_test
+% git rebase --onto origin/main rebase_test
 <of course we get the same merge conflicts as above>
 % git status | grep "deleted by us" | awk '{print $4}' | xargs git rm
 % vim "+windo />>>" -o `git diff --name-only --diff-filter=U`
@@ -72,13 +74,14 @@ What if you've rebased always?
 <ok, the 2nd commit also runs into a merge conflict, no wonder>
 % git rm UPDATING; git rebase --continue
 % git slog
-41272f5cb299 2020-12-27  (HEAD -> merge_test) begone (Ulrich Spörlein)
+41272f5cb299 2020-12-27  (HEAD -> rebase_test) begone (Ulrich Spörlein)
 ace7337381a9 2020-12-27  My own special fork from hell (Ulrich Spörlein)
 098dbd7ff7f3 2020-12-27  (origin/main, origin/HEAD, freebsd/main, main) amd64 nmi handler: fix comment about %ebx (Konstantin Belousov)
 d39f7430a6e1 2020-12-25  amd64: preserve %cr2 in NMI/MCE/DBG handlers. (Konstantin Belousov)
 <yay!>
 ```
 
+## summary
 So in summary, rebasing works more easily. If you can cleanly rebase onto github-legacy/master, then you can easily rebase onto 3cc0c0d66a065554459bd2f9b4f80cc07426464a on the new main, and then rebase from there forwards, like usual.
 
 If you've merged and want to retain that history, you have to merge in both old and new hashes at github-legacy/master and 3cc0c0d66a065554459bd2f9b4f80cc07426464a respectively and then merge forward on main from there.
