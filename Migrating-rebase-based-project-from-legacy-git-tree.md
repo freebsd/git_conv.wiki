@@ -1,8 +1,14 @@
+The legacy git repository at https://github.com/freebsd/freebsd, that was an automatically imported subversion repository, has been discontinued (a backup copy will remain at https://github.com/freebsd/freebsd-legacy). The new official read-only repository is now located at anongit@git.freebsd.org:src.git. Due to historical bugs and merge commit omissions in the svn2git converter in the past the new repository has a different history than the new one (but still the same content, obviously).
+
+
 # Old and New commit hashes
 
-It's yet to be decided where and how old and new conversion will be published, it could be in a different repo or a different branch. So either you need to transplant from `originA/master` to `originB/main` or from `origin/master` to `origin/main`. In either case, you need to pull both refs into your repo and `master` is the reference to the legacy tree while we switched over to `main` for the new, canonical tree.
+You need to pull both refs into your repo and `master` is the reference to the legacy tree while we switched over to `main` for the new, canonical tree.
 
 `master` and `main` should be published in lockstep (up till the last SVN revision 368820, but here's how to find the common shared tree between them. You can fetch the git notes and grep them, and/or compare the trees that the commits point to.
+
+TODO: both notes in the same repo doesn't work, one needs to fetch refs/notes/commits from the legacy repo into refs/notes/commits_legacy and provide a flag to git log to read the commit notes from there. The below works mostly if you have 2 separate clones, though. We've also published the final conversion hashes, so you can simply rebase to the lastest version of master, then to 3cc0c0d66a065554459bd2f9b4f80cc07426464a on main.
+An example run is provided in https://github.com/freebsd/git_conv/wiki/Rebase---Merge-experiments
 
 ```
 % git config --add remote.origin.fetch '+refs/notes/*:refs/notes/*' && git fetch
@@ -10,7 +16,7 @@ It's yet to be decided where and how old and new conversion will be published, i
 96bb1adb3813 bhyve: Pass the full string of options to the network backends.
 Notes:
     svn path=/head/; revision=360820
-% git log --oneline -n1 --notes --grep=revision=360820 master_new
+% git log --oneline -n1 --notes --grep=revision=360820 main
 5bebe9232715 bhyve: Pass the full string of options to the network backends.
 Notes:
     svn path=/head/; revision=360820
